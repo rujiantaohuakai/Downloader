@@ -1,0 +1,43 @@
+# CMake/build outputs
+build/
+build-*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+
+# Visual Studio/MSBuild outputs
+.vs/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+x64/
+Debug/
+Release/
+RelWithDebInfo/
+MinSizeRel/
+*.obj
+*.pdb
+*.ilk
+*.lib
+*.exe
+
+# Runtime logs and downloaded data
+logs/
+test_logs/
+downloads/*
+!downloads/.gitkeep
+*.part
+*.meta
+*.meta.tmp
+
+# Editor/system files
+.idea/
+.vscode/
+*.swp
+*.tmp
+Thumbs.db
+.DS_Store
