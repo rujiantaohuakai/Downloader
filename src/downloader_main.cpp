@@ -59,8 +59,8 @@ int main() {
     try {
         DownloadManager manager;
 
-        std::cout << "HTTP multi-thread downloader v1\n";
-        std::cout << "Type 'help' for commands. HTTPS is not supported in v1.\n";
+        std::cout << "HTTP/HTTPS multi-thread downloader v2\n";
+        std::cout << "Type 'help' for commands.\n";
 
         std::string line;
         while (true) {

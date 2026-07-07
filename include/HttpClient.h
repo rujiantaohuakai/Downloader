@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Connection.h"
 #include "UrlParser.h"
 
 #include <cstddef>
@@ -56,12 +57,12 @@ private:
                          const std::optional<HttpRange>& range,
                          const DataCallback& onData) const;
 
-    HeaderReadResult readHeaders(int fd) const;
+    HeaderReadResult readHeaders(IConnection& connection) const;
     static HttpResponse parseHeaderText(const std::string& headerText);
     static std::string buildRequest(const ParsedUrl& url,
                                     const std::string& method,
                                     const std::optional<HttpRange>& range);
-    static void sendAll(int fd, const std::string& data);
+    static void sendAll(IConnection& connection, const std::string& data);
 
     int timeoutSeconds_;
 };

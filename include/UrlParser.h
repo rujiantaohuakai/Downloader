@@ -21,5 +21,4 @@ public:
 class UrlParser {
 public:
     static ParsedUrl parse(const std::string& url);
-    static const char* unsupportedHttpsMessage();
 };

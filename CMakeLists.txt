@@ -55,10 +55,13 @@ target_link_libraries(ThreadPoolTest
 )
 
 if(UNIX)
+    find_package(OpenSSL REQUIRED)
+
     add_executable(downloader
         src/downloader_main.cpp
         src/UrlParser.cpp
         src/HttpClient.cpp
+        src/Connection.cpp
         src/DownloadTask.cpp
         src/DownloadManager.cpp
         src/DownloadMeta.cpp
@@ -71,6 +74,8 @@ if(UNIX)
         PRIVATE
             ThreadPoolLib
             Threads::Threads
+            OpenSSL::SSL
+            OpenSSL::Crypto
     )
 
     target_compile_options(downloader

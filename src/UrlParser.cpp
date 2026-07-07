@@ -45,7 +45,7 @@ int parsePort(const std::string& value) {
 } // namespace
 
 std::string ParsedUrl::hostHeader() const {
-    if (port == 80) {
+    if ((scheme == "http" && port == 80) || (scheme == "https" && port == 443)) {
         return host;
     }
     return host + ":" + std::to_string(port);
@@ -53,10 +53,6 @@ std::string ParsedUrl::hostHeader() const {
 
 UrlParseException::UrlParseException(const std::string& message)
     : std::runtime_error(message) {}
-
-const char* UrlParser::unsupportedHttpsMessage() {
-    return "当前版本暂不支持 HTTPS，请使用 HTTP URL，HTTPS 将在第二版中通过 OpenSSL 实现。";
-}
 
 ParsedUrl UrlParser::parse(const std::string& input) {
     const std::string url = Utils::trim(input);
@@ -68,14 +64,17 @@ ParsedUrl UrlParser::parse(const std::string& input) {
     }
 
     const std::string lower = Utils::toLower(url);
-    if (Utils::startsWith(lower, "https://")) {
-        throw UrlParseException(unsupportedHttpsMessage());
-    }
-    if (!Utils::startsWith(lower, "http://")) {
-        throw UrlParseException("当前版本只支持 http:// URL。");
+    const std::size_t schemeEnd = lower.find("://");
+    if (schemeEnd == std::string::npos) {
+        throw UrlParseException("URL 必须包含协议，例如 http:// 或 https://。");
     }
 
-    const std::string rest = url.substr(std::string("http://").size());
+    const std::string scheme = lower.substr(0, schemeEnd);
+    if (scheme != "http" && scheme != "https") {
+        throw UrlParseException("当前版本只支持 http:// 和 https:// URL。");
+    }
+
+    const std::string rest = url.substr(schemeEnd + 3);
     if (rest.empty()) {
         throw UrlParseException("URL 缺少主机名。");
     }
@@ -94,8 +93,8 @@ ParsedUrl UrlParser::parse(const std::string& input) {
     }
 
     ParsedUrl parsed;
-    parsed.scheme = "http";
-    parsed.port = 80;
+    parsed.scheme = scheme;
+    parsed.port = scheme == "https" ? 443 : 80;
     parsed.path = path;
 
     const std::size_t colonPos = authority.rfind(':');

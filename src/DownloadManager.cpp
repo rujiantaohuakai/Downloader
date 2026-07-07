@@ -184,7 +184,7 @@ void DownloadManager::shutdown() {
 std::string DownloadManager::helpText() {
     return
         "Commands:\n"
-        "  add <url> [output_filename]  Add an HTTP download task\n"
+        "  add <url> [output_filename]  Add an HTTP/HTTPS download task\n"
         "  list                         Show tasks, progress, speed and ETA\n"
         "  pause <task_id>              Pause a task and save .meta\n"
         "  resume <task_id>             Resume a paused/failed/canceled task\n"
